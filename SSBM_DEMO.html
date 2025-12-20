@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSBM UI Demo - English Maker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #000000;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* ============================================
+           MELEE THEME - COLOR PALETTE
+        ============================================ */
+        :root {
+            /* Backgrounds */
+            --melee-dark-blue: #0a0e27;
+            --melee-blue-gradient-start: #1a1f4d;
+            --melee-blue-gradient-end: #0d1133;
+
+            /* Gold/Yellow */
+            --melee-gold: #f4d03f;
+            --melee-gold-bright: #ffd700;
+            --melee-gold-dark: #c9a81c;
+            --melee-gold-shadow: #8b6914;
+
+            /* Accents */
+            --melee-blue-bright: #4a90e2;
+        }
+
+        /* ============================================
+           DEMO CONTAINER
+        ============================================ */
+        .demo-container {
+            width: 100%;
+            max-width: 1200px;
+            display: grid;
+            gap: 40px;
+        }
+
+        .demo-section {
+            background: rgba(10, 14, 39, 0.5);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid rgba(74, 144, 226, 0.3);
+        }
+
+        .demo-section h2 {
+            color: var(--melee-gold-bright);
+            font-size: 24px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(244, 208, 63, 0.5);
+        }
+
+        .demo-section p {
+            color: #ffffff;
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+
+        /* ============================================
+           MELEE PANEL
+        ============================================ */
+        .melee-panel {
+            position: relative;
+            padding: 40px;
+            background: linear-gradient(
+                135deg,
+                #1a1f4d 0%,
+                #0d1133 50%,
+                #0a0e27 100%
+            );
+            border: 3px solid transparent;
+            border-image: linear-gradient(
+                180deg,
+                rgba(255, 255, 255, 0.3) 0%,
+                rgba(74, 144, 226, 0.5) 50%,
+                rgba(0, 0, 0, 0.3) 100%
+            ) 1;
+            border-radius: 16px;
+            box-shadow:
+                inset 0 2px 8px rgba(255, 255, 255, 0.1),
+                inset 0 -2px 8px rgba(0, 0, 0, 0.5),
+                0 8px 32px rgba(0, 0, 0, 0.8),
+                0 0 60px rgba(74, 144, 226, 0.2);
+            overflow: hidden;
+        }
+
+        /* Tech pattern overlay */
+        .melee-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(74, 144, 226, 0.03) 2px,
+                    rgba(74, 144, 226, 0.03) 4px
+                ),
+                repeating-linear-gradient(
+                    90deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(74, 144, 226, 0.03) 2px,
+                    rgba(74, 144, 226, 0.03) 4px
+                );
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        /* ============================================
+           MELEE TITLE
+        ============================================ */
+        .melee-title {
+            font-family: 'Arial Black', Arial, sans-serif;
+            font-size: 48px;
+            font-weight: 900;
+            color: #ffd700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-align: center;
+            margin: 0 0 40px 0;
+            background: linear-gradient(
+                180deg,
+                #ffffff 0%,
+                #ffd700 20%,
+                #f4d03f 50%,
+                #c9a81c 80%,
+                #8b6914 100%
+            );
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.8))
+                    drop-shadow(0 0 20px rgba(244, 208, 63, 0.4));
+        }
+
+        .melee-subtitle {
+            font-family: Arial, sans-serif;
+            font-size: 20px;
+            font-weight: bold;
+            color: #4a90e2;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8), 0 0 10px rgba(74, 144, 226, 0.6);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        /* ============================================
+           GOLD METALLIC BUTTON
+        ============================================ */
+        .melee-btn-gold {
+            position: relative;
+            padding: 16px 40px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(
+                180deg,
+                #ffd700 0%,
+                #f4d03f 45%,
+                #c9a81c 55%,
+                #8b6914 100%
+            );
+            box-shadow:
+                inset 0 2px 4px rgba(255, 255, 255, 0.6),
+                inset 0 -2px 4px rgba(0, 0, 0, 0.4),
+                0 4px 8px rgba(0, 0, 0, 0.5),
+                0 0 20px rgba(244, 208, 63, 0.3);
+            color: #1a1f4d;
+            font-family: 'Arial Black', Arial, sans-serif;
+            font-size: 18px;
+            font-weight: 900;
+            text-transform: uppercase;
+            text-shadow:
+                0 1px 0 rgba(255, 255, 255, 0.5),
+                0 -1px 0 rgba(0, 0, 0, 0.3);
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            overflow: hidden;
+        }
+
+        .melee-btn-gold:hover:not(:disabled) {
+            background: linear-gradient(
+                180deg,
+                #ffe44d 0%,
+                #ffd700 45%,
+                #f4d03f 55%,
+                #c9a81c 100%
+            );
+            box-shadow:
+                inset 0 2px 4px rgba(255, 255, 255, 0.8),
+                inset 0 -2px 4px rgba(0, 0, 0, 0.3),
+                0 6px 12px rgba(0, 0, 0, 0.6),
+                0 0 30px rgba(244, 208, 63, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .melee-btn-gold:active:not(:disabled) {
+            background: linear-gradient(
+                180deg,
+                #c9a81c 0%,
+                #f4d03f 45%,
+                #ffd700 100%
+            );
+            box-shadow:
+                inset 0 2px 8px rgba(0, 0, 0, 0.5),
+                inset 0 -2px 2px rgba(255, 255, 255, 0.3),
+                0 2px 4px rgba(0, 0, 0, 0.4);
+            transform: translateY(1px);
+        }
+
+        .melee-btn-gold:disabled {
+            background: linear-gradient(
+                180deg,
+                #9a9a9a 0%,
+                #7a7a7a 50%,
+                #5a5a5a 100%
+            );
+            color: #3a3a3a;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        /* Shine effect on hover */
+        .melee-btn-gold::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.4),
+                transparent
+            );
+            transform: skewX(-20deg);
+        }
+
+        .melee-btn-gold:hover::after {
+            animation: melee-shine 0.6s ease;
+        }
+
+        @keyframes melee-shine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        /* ============================================
+           BLUE PANEL BUTTON
+        ============================================ */
+        .melee-btn-blue {
+            position: relative;
+            padding: 12px 28px;
+            border: 2px solid rgba(74, 144, 226, 0.8);
+            border-radius: 8px;
+            background: linear-gradient(
+                180deg,
+                #4a90e2 0%,
+                #2d5a9f 50%,
+                #1a3a6f 100%
+            );
+            box-shadow:
+                inset 0 1px 3px rgba(255, 255, 255, 0.4),
+                inset 0 -1px 3px rgba(0, 0, 0, 0.4),
+                0 4px 8px rgba(0, 0, 0, 0.4),
+                0 0 15px rgba(74, 144, 226, 0.3);
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            font-weight: bold;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .melee-btn-blue:hover {
+            border-color: rgba(74, 144, 226, 1);
+            box-shadow:
+                inset 0 1px 3px rgba(255, 255, 255, 0.6),
+                inset 0 -1px 3px rgba(0, 0, 0, 0.3),
+                0 6px 12px rgba(0, 0, 0, 0.5),
+                0 0 25px rgba(74, 144, 226, 0.6);
+            transform: translateY(-1px);
+        }
+
+        /* ============================================
+           SKILL NODE (Mission Buttons)
+        ============================================ */
+        .melee-skill-node {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: radial-gradient(
+                circle at 30% 30%,
+                #ffd700,
+                #f4d03f 40%,
+                #c9a81c 70%,
+                #8b6914
+            );
+            box-shadow:
+                inset -4px -4px 8px rgba(0, 0, 0, 0.5),
+                inset 4px 4px 8px rgba(255, 255, 255, 0.4),
+                0 8px 16px rgba(0, 0, 0, 0.6),
+                0 0 40px rgba(244, 208, 63, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1a1f4d;
+            font-family: 'Arial Black', Arial, sans-serif;
+            font-size: 28px;
+            font-weight: 900;
+            text-shadow:
+                0 2px 0 rgba(255, 255, 255, 0.5),
+                0 -1px 0 rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+        }
+
+        .melee-skill-node:hover {
+            transform: scale(1.15);
+            box-shadow:
+                inset -4px -4px 8px rgba(0, 0, 0, 0.4),
+                inset 4px 4px 8px rgba(255, 255, 255, 0.6),
+                0 12px 24px rgba(0, 0, 0, 0.7),
+                0 0 60px rgba(244, 208, 63, 0.8);
+        }
+
+        .melee-skill-node--completed {
+            background: radial-gradient(
+                circle at 30% 30%,
+                #00ff88,
+                #00cc66 40%,
+                #009944 70%,
+                #006622
+            );
+            box-shadow:
+                inset -4px -4px 8px rgba(0, 0, 0, 0.5),
+                inset 4px 4px 8px rgba(255, 255, 255, 0.4),
+                0 8px 16px rgba(0, 0, 0, 0.6),
+                0 0 40px rgba(0, 255, 136, 0.5);
+        }
+
+        .melee-skill-node--locked {
+            background: radial-gradient(
+                circle at 30% 30%,
+                #666666,
+                #4a4a4a 40%,
+                #2a2a2a 70%,
+                #1a1a1a
+            );
+            box-shadow:
+                inset -4px -4px 8px rgba(0, 0, 0, 0.7),
+                inset 4px 4px 8px rgba(255, 255, 255, 0.1),
+                0 4px 8px rgba(0, 0, 0, 0.5);
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        /* ============================================
+           LAYOUT GRIDS
+        ============================================ */
+        .melee-menu {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .melee-skill-grid {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            flex-wrap: wrap;
+        }
+
+        .button-showcase {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        /* ============================================
+           RESPONSIVE
+        ============================================ */
+        @media (max-width: 768px) {
+            .melee-menu {
+                grid-template-columns: 1fr;
+            }
+
+            .melee-title {
+                font-size: 32px;
+            }
+
+            .melee-skill-node {
+                width: 60px;
+                height: 60px;
+                font-size: 20px;
+            }
+        }
+
+        /* ============================================
+           GLOW ANIMATION
+        ============================================ */
+        @keyframes melee-glow-pulse {
+            0%, 100% {
+                box-shadow:
+                    inset 0 2px 8px rgba(255, 255, 255, 0.1),
+                    inset 0 -2px 8px rgba(0, 0, 0, 0.5),
+                    0 8px 32px rgba(0, 0, 0, 0.8),
+                    0 0 40px rgba(74, 144, 226, 0.2);
+            }
+            50% {
+                box-shadow:
+                    inset 0 2px 8px rgba(255, 255, 255, 0.1),
+                    inset 0 -2px 8px rgba(0, 0, 0, 0.5),
+                    0 8px 32px rgba(0, 0, 0, 0.8),
+                    0 0 80px rgba(74, 144, 226, 0.4);
+            }
+        }
+
+        .glow-active {
+            animation: melee-glow-pulse 2s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <!-- MAIN MENU PANEL -->
+        <div class="melee-panel glow-active">
+            <h1 class="melee-title">Main Menu</h1>
+            <p class="melee-subtitle">Select Your Training</p>
+
+            <div class="melee-menu">
+                <button class="melee-btn-gold">Vocabulary</button>
+                <button class="melee-btn-gold">Grammar</button>
+                <button class="melee-btn-gold">Spelling</button>
+                <button class="melee-btn-gold">Accuracy</button>
+            </div>
+
+            <div style="text-align: center;">
+                <button class="melee-btn-blue">Options</button>
+            </div>
+        </div>
+
+        <!-- BUTTON SHOWCASE -->
+        <div class="demo-section">
+            <h2>Button Styles</h2>
+            <p>Primary gold buttons, secondary blue buttons, and disabled states</p>
+
+            <div class="button-showcase">
+                <button class="melee-btn-gold">Play Mission</button>
+                <button class="melee-btn-gold" disabled>Completed</button>
+                <button class="melee-btn-blue">Back to Hub</button>
+                <button class="melee-btn-blue">Settings</button>
+            </div>
+        </div>
+
+        <!-- MISSION SELECT -->
+        <div class="melee-panel">
+            <h2 class="melee-subtitle">Mission Select - Vocabulary</h2>
+
+            <div class="melee-skill-grid">
+                <button class="melee-skill-node">1</button>
+                <button class="melee-skill-node">2</button>
+                <button class="melee-skill-node">3</button>
+                <button class="melee-skill-node melee-skill-node--completed">✓</button>
+                <button class="melee-skill-node melee-skill-node--completed">✓</button>
+                <button class="melee-skill-node melee-skill-node--locked">🔒</button>
+                <button class="melee-skill-node melee-skill-node--locked">🔒</button>
+            </div>
+        </div>
+
+        <!-- INFO -->
+        <div class="demo-section">
+            <h2>🎮 Super Smash Bros Melee UI</h2>
+            <p style="margin-bottom: 10px;">
+                This demo showcases the SSBM-inspired design system:
+            </p>
+            <ul style="color: white; opacity: 0.8; list-style: none; line-height: 2;">
+                <li>✨ Metallic gold gradients with 3D bevel effects</li>
+                <li>🌌 Dark blue/purple gradient backgrounds</li>
+                <li>🔷 Circuit board tech patterns</li>
+                <li>💫 Glow effects and shine animations</li>
+                <li>🎯 Circular skill nodes (playable, completed, locked)</li>
+                <li>⚡ Hover transforms and active states</li>
+            </ul>
+            <p style="margin-top: 20px; color: var(--melee-gold); font-weight: bold;">
+                Hover over buttons to see the shine effect! Click to see press animations!
+            </p>
+        </div>
+    </div>
+</body>
+</html>
