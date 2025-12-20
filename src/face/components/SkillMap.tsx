@@ -55,8 +55,9 @@ export const SkillMap: React.FC<SkillMapProps> = ({ games, onPlay }) => {
                                 <div key={game.id} className="level-node-wrapper">
                                     <button
                                         className={`level-node ${game.isLocked ? 'level-node--locked' : ''} ${game.isCompleted ? 'level-node--completed' : ''}`}
-                                        onClick={() => !game.isLocked && onPlay(game.id)}
-                                        title={game.isLocked ? "Complete more missions to unlock" : game.title}
+                                        onClick={() => !game.isLocked && !game.isCompleted && onPlay(game.id)}
+                                        disabled={game.isLocked || game.isCompleted}
+                                        title={game.isLocked ? "Complete more missions to unlock" : (game.isCompleted ? "Mission completed! ✅" : game.title)}
                                     >
                                         <span className="level-node__number">
                                             {game.isLocked ? '🔒' : (game.isCompleted ? '✅' : index + 1)}

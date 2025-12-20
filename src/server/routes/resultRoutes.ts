@@ -13,6 +13,20 @@ router.post('/', (req, res) => {
     }
 
     try {
+        // Check if user has already completed this mission
+        const user = db.prepare('SELECT completed_missions_json FROM users WHERE id = ?').get(userId) as any;
+        if (!user) {
+            return res.status(404).json({ error: 'User not found' });
+        }
+
+        const completedMissions = JSON.parse(user.completed_missions_json || '[]');
+        if (completedMissions.includes(gameId)) {
+            return res.status(403).json({
+                error: 'Mission already completed',
+                message: 'You cannot replay completed missions for XP'
+            });
+        }
+
         const resultId = uuidv4();
 
         // Fetch game to get category and tier
@@ -30,20 +44,17 @@ router.post('/', (req, res) => {
         const multiplier = 1 + (tier * 0.5);
         const finalXpGained = Math.floor((xpGained || 0) * multiplier) || 0;
 
-        // Fetch current user data
-        const user = db.prepare('SELECT skills_json, completed_missions_json, xp, level FROM users WHERE id = ?').get(userId) as any;
-        const skills = JSON.parse(user.skills_json || '{}');
-        const completedMissions = JSON.parse(user.completed_missions_json || '[]');
+        // Fetch current user data (reuse from earlier check)
+        const userFull = db.prepare('SELECT skills_json, completed_missions_json, xp, level FROM users WHERE id = ?').get(userId) as any;
+        const skills = JSON.parse(userFull.skills_json || '{}');
 
         // Update skills XP
         skills[category] = (skills[category] || 0) + finalXpGained;
 
-        // Add to completed missions if unique
-        if (!completedMissions.includes(gameId)) {
-            completedMissions.push(gameId);
-        }
+        // Add to completed missions (already verified it's not completed)
+        completedMissions.push(gameId);
 
-        const currentXp = Number(user.xp) || 0;
+        const currentXp = Number(userFull.xp) || 0;
         const newTotalXp = currentXp + finalXpGained;
 
         // Simplified OSRS Level Formula for backend
