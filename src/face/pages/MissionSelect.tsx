@@ -70,18 +70,18 @@ export const MissionSelect = () => {
     return (
         <div className={`mission-select mission-select--${category}`}>
             <header className="mission-select__header">
-                <button onClick={handleBack} className="face-btn face-btn--ghost">
+                <button onClick={handleBack} className="melee-btn-blue">
                     ← Back to Hub
                 </button>
                 <div className="mission-select__title-group">
-                    <span className="mission-select__subtitle">Select Mission</span>
-                    <h1 className="mission-select__title">{capitalizedCategory}</h1>
+                    <span className="melee-subtitle">Select Mission</span>
+                    <h1 className="melee-title">{capitalizedCategory}</h1>
                 </div>
             </header>
 
-            <main className="mission-select__content">
+            <main className="mission-select__content melee-panel">
                 {isLoading ? (
-                    <div className="face-loading">Syncing with Mission Network...</div>
+                    <div className="face-loading melee-text">Syncing with Mission Network...</div>
                 ) : (
                     <div className="mission-select__map-container">
                         <SkillMap games={processedGames} onPlay={handlePlay} />

@@ -53,7 +53,7 @@ export const Dashboard = () => {
 
     return (
         <div className="face-dashboard">
-            <header className="face-dashboard__header">
+            <header className="face-dashboard__header melee-panel melee-glow-active">
                 <div className="face-avatar-window">
                     <div className="face-avatar-window__img">
                         {profile?.username?.[0].toUpperCase()}
@@ -64,12 +64,12 @@ export const Dashboard = () => {
                 </div>
 
                 <div className="face-dashboard__welcome">
-                    <h1>Welcome, {profile?.username}!</h1>
-                    <p>{getRank(profile?.xp || 0)} • {getTopSpecialty()}</p>
+                    <h1 className="melee-subtitle">Welcome, {profile?.username}!</h1>
+                    <p className="melee-text">{getRank(profile?.xp || 0)} • {getTopSpecialty()}</p>
                     <div className="face-dashboard__streak-badge">
                         🔥 {profile?.currentStreak || 0} Day Streak
                     </div>
-                    <button onClick={handleQuickplay} className="face-dashboard__quickplay">
+                    <button onClick={handleQuickplay} className="melee-btn-gold">
                         ⚡ Quick Training
                     </button>
                 </div>
@@ -121,27 +121,19 @@ export const Dashboard = () => {
                     </div>
                 )}
 
-                <div className="face-dashboard__section">
-                    <h2 className="face-section-title">Mission Domains</h2>
-                    <div className="face-skill-domains">
-                        {skillCategories.map(skill => (
-                            <div
+                <div className="face-dashboard__section melee-panel">
+                    <h2 className="melee-title">Mission Domains</h2>
+                    <div className="face-skill-domains" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '24px', maxWidth: '600px', margin: '0 auto' }}>
+                        {skillCategories.map((skill) => (
+                            <button
                                 key={skill.id}
-                                className={`face-skill-card face-skill-card--${skill.id}`}
+                                className={`melee-btn-gold melee-menu-item`}
                                 onClick={() => navigate(`/missions/${skill.id}`)}
+                                style={{ padding: '20px' }}
                             >
-                                <div className="face-skill-card__glow"></div>
-                                <div className="face-skill-card__content">
-                                    <div className="face-skill-card__icon">{skill.icon}</div>
-                                    <div className="face-skill-card__info">
-                                        <h3>{skill.label}</h3>
-                                        <p>{skill.description}</p>
-                                    </div>
-                                    <div className="face-skill-card__action">
-                                        Open Path →
-                                    </div>
-                                </div>
-                            </div>
+                                <div style={{ fontSize: '32px', marginBottom: '8px' }}>{skill.icon}</div>
+                                {skill.label}
+                            </button>
                         ))}
                     </div>
                 </div>

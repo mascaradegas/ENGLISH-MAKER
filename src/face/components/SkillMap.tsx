@@ -54,17 +54,14 @@ export const SkillMap: React.FC<SkillMapProps> = ({ games, onPlay }) => {
                             {catGames.map((game, index) => (
                                 <div key={game.id} className="level-node-wrapper">
                                     <button
-                                        className={`level-node ${game.isLocked ? 'level-node--locked' : ''} ${game.isCompleted ? 'level-node--completed' : ''}`}
+                                        className={`melee-skill-node ${game.isLocked ? 'melee-skill-node--locked' : ''} ${game.isCompleted ? 'melee-skill-node--completed' : ''}`}
                                         onClick={() => !game.isLocked && !game.isCompleted && onPlay(game.id)}
                                         disabled={game.isLocked || game.isCompleted}
                                         title={game.isLocked ? "Complete more missions to unlock" : (game.isCompleted ? "Mission completed! ✅" : game.title)}
                                     >
-                                        <span className="level-node__number">
-                                            {game.isLocked ? '🔒' : (game.isCompleted ? '✅' : index + 1)}
-                                        </span>
-                                        <div className="level-node__glow"></div>
+                                        {game.isLocked ? '🔒' : (game.isCompleted ? '✅' : index + 1)}
                                     </button>
-                                    <span className="level-node__label">Lvl {index + 1}</span>
+                                    <span className="level-node__label melee-text">Lvl {index + 1}</span>
                                 </div>
                             ))}
                         </div>
