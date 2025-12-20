@@ -1,0 +1,85 @@
+.osrs-skill-tab {
+    background: rgba(0, 0, 0, 0.4);
+    border: 2px solid #5d4e3b;
+    /* Classic OSRS Brown */
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+    font-family: 'Inter', sans-serif;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+}
+
+.osrs-skill-tab__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: #5d4e3b;
+    border: 1px solid #5d4e3b;
+}
+
+.osrs-skill-card {
+    background: #4a3c2b;
+    padding: 8px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    transition: background 0.2s;
+    cursor: help;
+}
+
+.osrs-skill-card:hover {
+    background: #5a4b3b;
+}
+
+.osrs-skill-card__icon {
+    font-size: 18px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+}
+
+.osrs-skill-card__levels {
+    display: flex;
+    align-items: baseline;
+    gap: 1px;
+    font-weight: 800;
+}
+
+.osrs-skill-card__levels .current {
+    color: #ff9800;
+    /* OSRS Level Color */
+    font-size: 16px;
+}
+
+.osrs-skill-card__levels .separator {
+    color: #ffd194;
+    font-size: 10px;
+    margin: 0 1px;
+}
+
+.osrs-skill-card__levels .max {
+    color: #ff9800;
+    font-size: 16px;
+}
+
+.osrs-skill-card__name {
+    font-size: 8px;
+    text-transform: uppercase;
+    color: #ffd194;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+}
+
+.osrs-skill-tab__footer {
+    margin-top: var(--space-md);
+    text-align: center;
+    color: #ffd194;
+    font-size: var(--font-size-sm);
+    font-weight: 800;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    background: rgba(93, 78, 59, 0.3);
+    padding: 4px;
+    border-radius: var(--radius-sm);
+}

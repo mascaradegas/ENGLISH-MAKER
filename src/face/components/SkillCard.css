@@ -1,0 +1,77 @@
+.face-skill-card {
+    background: var(--color-surface);
+    border: var(--glass-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-xl);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-md);
+    transition: all var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+    min-height: 140px;
+}
+
+.face-skill-card:hover {
+    transform: translateY(-4px);
+    background: var(--color-surface-hover);
+    border-color: var(--skill-color, var(--color-primary));
+    box-shadow: 0 8px 16px -4px rgba(0, 0, 0, 0.3), 0 0 10px rgba(99, 102, 241, 0.1);
+}
+
+.face-skill-card__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.face-skill-card__icon {
+    font-size: 24px;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-sm);
+}
+
+.face-skill-card__info {
+    display: flex;
+    flex-direction: column;
+}
+
+.face-skill-card__name {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--color-text-main);
+    text-transform: capitalize;
+}
+
+.face-skill-card__level {
+    font-size: var(--font-size-xs);
+    color: var(--skill-color, var(--color-primary));
+    font-weight: 700;
+}
+
+.face-skill-card__progress {
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.face-skill-card__progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--skill-color, var(--color-primary)), var(--color-accent));
+    transition: width 0.5s ease-out;
+}
+
+.face-skill-card__xp {
+    font-size: 10px;
+    color: var(--color-text-muted);
+    text-align: right;
+}

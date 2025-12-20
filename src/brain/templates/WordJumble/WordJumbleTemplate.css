@@ -1,0 +1,147 @@
+.word-jumble {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: var(--space-xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xl);
+    animation: slideUp 0.4s ease-out;
+}
+
+.word-jumble__progress {
+    font-size: var(--font-size-sm);
+    color: var(--color-primary);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    text-align: center;
+}
+
+.word-jumble__content {
+    background: var(--color-surface);
+    border: var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-2xl);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2xl);
+    box-shadow: var(--shadow-xl);
+}
+
+.word-jumble__hint {
+    font-size: var(--font-size-xl);
+    color: var(--color-text-main);
+    font-weight: 600;
+    text-align: center;
+}
+
+.word-jumble__slots {
+    display: flex;
+    gap: var(--space-sm);
+    justify-content: center;
+    min-height: 60px;
+    transition: transform 0.2s ease;
+}
+
+.word-jumble__slots--error {
+    animation: shake 0.5s ease-in-out;
+}
+
+.word-jumble__slot {
+    width: 48px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-2xl);
+    font-weight: 800;
+    color: var(--color-primary);
+    text-shadow: var(--shadow-glow);
+}
+
+.word-jumble__available {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    justify-content: center;
+}
+
+.word-jumble__letter {
+    width: 54px;
+    height: 54px;
+    background: var(--color-surface);
+    border: var(--glass-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text-main);
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    cursor: pointer;
+    transition: all var(--transition-bounce);
+    box-shadow: var(--shadow-sm);
+}
+
+.word-jumble__letter:hover {
+    transform: translateY(-4px);
+    background: var(--color-primary);
+    color: white;
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-glow);
+}
+
+.word-jumble__letter:active {
+    transform: scale(0.95);
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    10%,
+    30%,
+    50%,
+    70%,
+    90% {
+        transform: translateX(-10px);
+    }
+
+    20%,
+    40%,
+    60%,
+    80% {
+        transform: translateX(10px);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .word-jumble__slot {
+        width: 36px;
+        height: 48px;
+        font-size: var(--font-size-xl);
+    }
+
+    .word-jumble__letter {
+        width: 44px;
+        height: 44px;
+        font-size: var(--font-size-lg);
+    }
+}
