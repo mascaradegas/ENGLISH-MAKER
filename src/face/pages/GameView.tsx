@@ -19,6 +19,13 @@ export const GameView = () => {
         const loadGame = async () => {
             try {
                 if (!id) return;
+
+                // Check if mission is already completed
+                if (profile?.completedMissions?.includes(id)) {
+                    setError('This mission has already been completed! You cannot replay it for XP.');
+                    return;
+                }
+
                 const config = await gameLoader.loadFromUrl(`http://localhost:3001/api/games/${id}`);
                 setConfig(config);
             } catch (err: any) {
@@ -27,7 +34,7 @@ export const GameView = () => {
         };
 
         loadGame();
-    }, [id]);
+    }, [id, profile?.completedMissions]);
 
     const handleComplete = async (gameState: any) => {
         if (!profile || !id) return;
@@ -54,6 +61,17 @@ export const GameView = () => {
 
             const data = await response.json();
 
+            // Check if mission was already completed
+            if (response.status === 403) {
+                setError(data.message || 'This mission has already been completed. Redirecting...');
+                setTimeout(() => navigate('/dashboard'), 2000);
+                return;
+            }
+
+            if (!response.ok) {
+                throw new Error(data.error || 'Failed to save result');
+            }
+
             // Check for level up (Overall or Skill specific)
             if (data.level > profile.level) {
                 setLevelUp({ skill: 'Overall', old: profile.level, new: data.level });
@@ -73,9 +91,10 @@ export const GameView = () => {
             }
             addCompletedMission(id);
 
-        } catch (err) {
+        } catch (err: any) {
             console.error('Failed to sync results:', err);
-            navigate('/dashboard');
+            setError(err.message || 'Failed to save results. Redirecting...');
+            setTimeout(() => navigate('/dashboard'), 2000);
         }
     };
 
