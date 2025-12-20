@@ -42,7 +42,7 @@ export const MultipleChoiceTemplate = ({
     };
 
     const getOptionClass = (index: number): string => {
-        const classes = ['mc-template__option'];
+        const classes = ['melee-btn-gold', 'mc-template__option'];
 
         if (isLocked) {
             classes.push('mc-template__option--disabled');
@@ -68,12 +68,12 @@ export const MultipleChoiceTemplate = ({
     };
 
     return (
-        <div className="mc-template">
+        <div className="mc-template melee-panel">
             <div className="mc-template__header">
-                <p className="mc-template__progress">
+                <p className="melee-text mc-template__progress">
                     Question {currentQuestionIndex + 1} of {totalQuestions}
                 </p>
-                <h2 className="mc-template__question">{question.text}</h2>
+                <h2 className="melee-subtitle mc-template__question">{question.text}</h2>
             </div>
 
             <div className="mc-template__options">
