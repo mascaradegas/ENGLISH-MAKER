@@ -59,10 +59,8 @@ export const OSRSSkillTab: React.FC<OSRSSkillTabProps> = ({ skills, studyTime })
                     return (
                         <div key={skill.id} className="osrs-skill-card">
                             <div className="osrs-skill-card__icon">{skill.icon}</div>
-                            <div className="osrs-skill-card__levels">
-                                <span className="current">{display.current}</span>
-                                <span className="separator">/</span>
-                                <span className="max">{display.max}</span>
+                            <div className="osrs-skill-card__level">
+                                {display.current}
                             </div>
                             <div className="osrs-skill-card__name">{skill.label}</div>
                         </div>
