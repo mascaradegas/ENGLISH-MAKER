@@ -23,13 +23,14 @@ export const protect = (req: AuthRequest, res: Response, next: NextFunction) => 
     }
 
     try {
-        const user = db.prepare('SELECT id, username, email, level, xp, is_admin FROM users WHERE id = ?').get(decoded.id) as any;
+        const user = db.prepare('SELECT id, username, email, level, xp, is_admin, role FROM users WHERE id = ?').get(decoded.id) as any;
         if (!user) {
             return res.status(401).json({ error: 'User not found' });
         }
         req.user = {
             ...user,
-            isAdmin: !!user.is_admin
+            isAdmin: !!user.is_admin,
+            role: user.role || 'student'
         };
         next();
     } catch (error) {

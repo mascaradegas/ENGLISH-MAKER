@@ -5,13 +5,22 @@ import morgan from 'morgan';
 import compression from 'compression';
 import dotenv from 'dotenv';
 import bcrypt from 'bcryptjs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import { v4 as uuidv4 } from 'uuid';
 import { initDb } from './db/connection.js';
 import gameRoutes from './routes/gameRoutes.js';
 import resultRoutes from './routes/resultRoutes.js';
 import authRoutes from './routes/authRoutes.js';
+import leadRoutes from './routes/leadRoutes.js';
+import uploadRoutes from './routes/uploadRoutes.js';
+import courseRoutes from './routes/courseRoutes.js';
+import assignmentRoutes from './routes/assignmentRoutes.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import db from './db/connection.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 dotenv.config();
 
@@ -74,10 +83,17 @@ app.use(compression());
 app.use(express.json());
 app.use(morgan('dev'));
 
+// Serve uploaded files statically
+app.use('/uploads', express.static(path.resolve(__dirname, '../../public/uploads')));
+
 // Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/games', gameRoutes);
 app.use('/api/results', resultRoutes);
+app.use('/api/leads', leadRoutes);
+app.use('/api/upload', uploadRoutes);
+app.use('/api/courses', courseRoutes);
+app.use('/api/assignments', assignmentRoutes);
 
 // Root route
 app.get('/', (_req, res) => {

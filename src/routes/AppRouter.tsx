@@ -4,7 +4,9 @@ import { Login, Signup } from '@face/pages/AuthPages';
 import { Dashboard } from '@face/pages/Dashboard';
 import { GameView } from '@face/pages/GameView';
 import { GameGenerator } from '@face/pages/Admin/GameGenerator';
+import { LeadManagement } from '@face/pages/Admin/LeadManagement';
 import { MissionSelect } from '@face/pages/MissionSelect';
+import { LeadForm } from '@face/pages/LeadForm';
 
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
     const isAuthenticated = useUserStore(state => state.isAuthenticated);
@@ -21,6 +23,7 @@ export const AppRouter = () => {
         <Routes>
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
+            <Route path="/lead-form" element={<LeadForm />} />
 
             <Route path="/dashboard" element={
                 <ProtectedRoute>
@@ -43,6 +46,12 @@ export const AppRouter = () => {
             <Route path="/admin/generator" element={
                 <AdminRoute>
                     <GameGenerator />
+                </AdminRoute>
+            } />
+
+            <Route path="/admin/leads" element={
+                <AdminRoute>
+                    <LeadManagement />
                 </AdminRoute>
             } />
 
